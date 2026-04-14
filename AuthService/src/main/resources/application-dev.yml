@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/test-db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl: update
+    show-sql: true
+
+
+jwt:
+    secret: 3hK9sDf8kL2pQ9xYwV7zN6bT4rE1uA0cD5fG8hJ2kLm=
+    expiration: 3600000
+
+
