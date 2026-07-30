@@ -2,11 +2,13 @@ package com.pks.entity;
 
 
 import jakarta.persistence.*;
+import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 @Entity
+@Data
 @Table(name="user_table")
 public class UserTable extends BaseEntity implements UserDetails {
 

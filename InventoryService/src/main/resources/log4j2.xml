@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO">
+
+    <Appenders>
+
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level %logger - %msg%n"/>
+        </Console>
+
+        <Http name="SplunkHEC"
+              url="http://localhost:8088/services/collector/event">
+
+            <Property name="Authorization">Splunk 8fdc3866-d1b9-4bc3-9d01-bb7a94ab1b1d</Property>
+            <Property name="Content-Type">application/json</Property>
+
+            <JsonTemplateLayout eventEol="true"/>
+
+        </Http>
+
+    </Appenders>
+
+    <Loggers>
+
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="SplunkHEC"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>
